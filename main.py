@@ -12,12 +12,23 @@ ENTRY = "I got stuck behind a funeral procession for a stranger, and overtaking 
 
 OUTPUT_PATH = "/output/entry.txt"
 
+MAX_LEN = 200
+
+
+def validate_entry(entry: str) -> None:
+    """One line, 1-200 chars, no stray whitespace, ends on a full stop."""
+    if not (1 <= len(entry) <= MAX_LEN):
+        raise ValueError("entry must be 1-200 characters")
+    if entry != entry.strip() or "\n" in entry:
+        raise ValueError("entry must be a single non-blank line")
+    if "  " in entry:
+        raise ValueError("entry must not contain double spaces")
+    if not entry.endswith("."):
+        raise ValueError("entry must end with a full stop")
+
 
 def main() -> None:
-    if not (1 <= len(ENTRY) <= 200):
-        raise ValueError("entry must be 1-200 characters")
-    if ENTRY != ENTRY.strip() or "\n" in ENTRY:
-        raise ValueError("entry must be a single non-blank line")
+    validate_entry(ENTRY)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
